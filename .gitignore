@@ -1,3 +1,29 @@
-uploads/
+# Dependencies
+**/node_modules/
+
+# Environment files and secrets
 .env
-node_modules/
+.env.*
+!.env.example
+
+# User uploads
+**/uploads/
+
+# Build output
+**/dist/
+**/coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+# Temporary backup files
+*.before-*

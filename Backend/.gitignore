@@ -1,0 +1,31 @@
+node_modules/
+
+# Environment — real secrets never get committed
+.env
+.env.local
+.env.*.local
+.env.branch-test
+!.env.example
+
+# User-uploaded files
+uploads/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Prisma local artifacts
+prisma/*.db
+prisma/*.db-journal
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Test output
+coverage/

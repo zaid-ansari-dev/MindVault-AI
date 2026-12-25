@@ -1,180 +1,127 @@
-# 🧠 MindVault AI
+# MindVault AI
 
-> **AI-powered learning platform that transforms academic documents into an intelligent knowledge base.**
+An AI-powered personal learning archive that helps you organize your learning materials, track your documents, and interact with your knowledge through an AI-powered study assistant.
 
-MindVault AI is a full-stack application designed to help students organize, understand, and interact with their study materials using Artificial Intelligence.
+## Features
 
-Users can upload academic PDFs, automatically generate AI summaries, organize documents chronologically, and ask questions about their uploaded notes using Google's Gemini API.
+- **User Authentication:** Account registration, login, logout, and protected API routes.
+- **Document Upload:** Upload PDF and TXT learning materials.
+- **Learning Library:** View uploaded documents, processing status, AI summaries, and topic tags.
+- **AI Document Processing:** Extract document text, generate summaries, and organize content.
+- **RAG-Based Study Assistant:** Ask questions about your uploaded materials using retrieval-augmented generation.
+- **Semantic Retrieval:** Chunk documents, generate embeddings, and store them using PostgreSQL with pgvector.
+- **Secure Backend:** Cookie-based authentication, CSRF protection, and user-specific document access.
 
-> **Project Status:** 🚧 Active Development
-
----
-
-# 📖 Overview
-
-MindVault AI aims to become an intelligent study companion for students.
-
-Instead of simply storing files, the platform transforms uploaded documents into searchable knowledge by combining PDF processing, AI-powered summarization, and conversational question answering.
-
-The current version focuses on building a secure and scalable backend architecture while the frontend is actively being developed.
-
----
-
-# ✨ Features
-
-## ✅ Implemented
-
-### 🔐 Authentication & Security
-
-- JWT Authentication
-- HTTP-only Cookie Authentication
-- Password Hashing using bcrypt
-- Protected API Routes
-
-### 🌐 REST API
-
-- User Authentication
-- File Management
-- AI Endpoints
-- Document Processing APIs
-
-### 📄 File Processing
-
-- PDF Upload
-- PDF Text Extraction
-- File Storage
-
-### 🗄️ Database
-
-- PostgreSQL
-- Prisma ORM
-
-### 🤖 Artificial Intelligence
-
-- Google Gemini API Integration
-- AI-powered Document Summarization
-- AI-powered Question Answering
-
-### 🏗️ Backend Architecture
-
-- MVC Architecture
-- Modular Express.js Structure
-- Middleware-based Request Handling
-- Centralized Error Handling
-
----
-
-## 🚧 Currently In Progress
-
-- React Frontend
-- Timeline Dashboard
-- AI Chat Interface
-- Source Citation System
-- Intelligent Search
-- Full-stack Deployment
-
----
-
-# 🛠️ Tech Stack
-
-## Frontend
-
-- React
-- Tailwind CSS
-
-## Backend
-
-- Node.js
-- Express.js
-
-## Database
-
-- PostgreSQL
-- Prisma ORM
-
-## Authentication
-
-- JWT
-- HTTP-only Cookies
-- bcrypt
-
-## Artificial Intelligence
-
-- Google Gemini API
-
-## File Processing
-
-- Multer
-- pdf-parse
-
----
-
-# 🏛️ Architecture
-
-```text
-                 React Frontend
-                        │
-                        ▼
-               Express REST API
-                        │
-        ┌───────────────┼────────────────┐
-        │               │                │
- Authentication     File Upload      AI Services
-        │               │                │
-        └───────────────┼────────────────┘
-                        │
-               PostgreSQL Database
-                  (Prisma ORM)
-```
-
----
-
-# 🚀 Future Roadmap
-
-- 📚 Timeline-based Learning Dashboard
-- 💬 Conversational AI Chat
-- 📖 Source-aware AI Responses
-- 🔍 Semantic Search
-- ☁️ Cloud Deployment
-- ⚡ Performance Optimization
-
----
-
-# 📌 Current Status
-
-🚧 **Active Development**
-
-### Backend
-
-- ✅ Functional
-- ✅ Authentication
-- ✅ REST APIs
-- ✅ AI Integration
-- ✅ PostgreSQL Database
-- ✅ PDF Processing
+## Tech Stack
 
 ### Frontend
 
-- 🚧 Currently Under Development
+- React
+- Vite
+- CSS
 
-### Deployment
+### Backend
 
-- 🚧 Planned
+- Node.js
+- Express.js
+- Prisma ORM
+- PostgreSQL
+- pgvector
 
----
+### AI
 
-# 🎯 Vision
+- Google Gemini API
+- Text embeddings
+- Retrieval-Augmented Generation (RAG)
 
-MindVault AI is being built to become more than just a notes application.
+## Project Structure
 
-The long-term vision is to provide students with an AI-powered learning workspace where study materials can be uploaded, organized, summarized, searched, and explored through natural language conversations while maintaining clear references to the original source documents.
+```text
+MindVault-AI/
+├── learning-timeline-backend/
+│   ├── prisma/
+│   ├── scripts/
+│   ├── src/
+│   ├── tests/
+│   └── package.json
+│
+├── mindvault-frontend/
+│   ├── public/
+│   ├── src/
+│   └── package.json
+│
+├── .gitignore
+└── README.md
+```
 
----
+## Getting Started
 
-## 👨‍💻 Author
+### Prerequisites
+
+- Node.js and npm
+- PostgreSQL database with pgvector support
+- Google Gemini API key
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/zaid-ansari-dev/MindVault-AI.git
+cd MindVault-AI
+```
+
+### 2. Setup the Backend
+
+```bash
+cd learning-timeline-backend
+npm install
+```
+
+Create a local `.env` file using `.env.example` as a reference and configure your database connection, JWT secret, and Gemini API key.
+
+Generate Prisma Client and apply database migrations:
+
+```bash
+npx prisma generate
+npx prisma migrate deploy
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+### 3. Setup the Frontend
+
+Open another terminal:
+
+```bash
+cd mindvault-frontend
+npm install
+npm run dev
+```
+
+The Vite development server proxies API requests to the backend at `http://localhost:5000`.
+
+### 4. Run Backend Tests
+
+```bash
+cd learning-timeline-backend
+npm test
+```
+
+## Environment Variables
+
+Refer to `learning-timeline-backend/.env.example` for the required backend configuration.
+
+Never commit actual environment files, API keys, database credentials, or JWT secrets.
+
+## Current Scope
+
+The application currently supports authentication, document uploads, the learning library, and document-grounded AI chat. Full-text document reading and frontend-integrated document deletion remain future integrations.
+
+## Author
 
 **Zaid Ansari**
 
-Backend-focused Software Developer
-
-GitHub: https://github.com/zaid-ansari-dev
+GitHub: [zaid-ansari-dev](https://github.com/zaid-ansari-dev)
