@@ -480,7 +480,7 @@ function App() {
     setDocumentsError("");
 
     try {
-      const response = await fetch("/api/files/", {
+      const response = await fetch("/api/files", {
         method: "GET",
         credentials: "include",
         signal,
@@ -686,7 +686,7 @@ function App() {
         let response;
         let result;
         try {
-          response = await fetch("/api/files/", {
+          response = await fetch("/api/files", {
             method: "POST",
             credentials: "include",
             body: formData,
